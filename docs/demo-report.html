@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Parity report</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:2rem;color:#1a1a2e;background:#f7f7fb}
+.card{background:#fff;border-radius:12px;padding:1.5rem;margin-bottom:1rem;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.pass{color:#0a7d42}.fail{color:#c0392b}
+table{border-collapse:collapse;width:100%}th,td{border-bottom:1px solid #eee;padding:.4rem .6rem;text-align:left}
+code{background:#eef;padding:.1rem .3rem;border-radius:4px}
+</style></head><body>
+<h1>Data parity report</h1>
+<div class="card">
+<h2 class="fail">DIFFERENCES FOUND</h2>
+<p>Key column: <code>appointment_id</code> · Total differences: <strong>107</strong></p>
+<table>
+<tr><th></th><th>Left (old)</th><th>Right (new)</th></tr>
+<tr><td>Rows</td><td>100</td><td>99</td></tr>
+<tr><td>Distinct keys</td><td>100</td><td>99</td></tr>
+</table></div>
+<div class="card"><h2>Schema</h2>
+<p>Columns only on left: none</p>
+<p>Columns only on right: none</p>
+<p>Type changes: none</p></div>
+<div class="card"><h2>Keys</h2>
+<p>Only on left (3): ['23', '58', '7']</p>
+<p>Only on right (2): ['101', '102']</p></div>
+<div class="card"><h2>Column differences</h2>
+
+<table><tr><th>Column</th><th>Differing rows</th><th>Format-only</th><th>Samples (key: left → right)</th></tr>
+
+<tr><td><code>status</code></td><td>5</td><td>0</td>
+<td>11: completed → cancelled<br>19: completed → cancelled<br>3: cancelled → completed<br>42: cancelled → completed<br>77: completed → cancelled<br></td></tr>
+
+<tr><td><code>visit_date</code></td><td>97</td><td>97</td>
+<td>1: 2026-01-01 → 2026-01-01T00:00:00<br>10: 2026-01-03 → 2026-01-03T00:00:00<br>100: 2026-01-07 → 2026-01-07T00:00:00<br>11: 2026-01-28 → 2026-01-28T00:00:00<br>12: 2026-01-26 → 2026-01-26T00:00:00<br></td></tr>
+</table>
+</div>
+<div class="card"><h2>What this likely means</h2>
+<ul><li>Column 'visit_date': all 97 differences are format-only (e.g. date vs datetime, or 1.0 vs 1) — values agree after normalising.</li><li>3 key(s) exist only on the left. Common causes: the right side loaded earlier, a filter dropped them, or they were deleted at source.</li><li>2 key(s) exist only on the right. Common causes: new rows arrived after the left snapshot, or the left load missed a partition.</li></ul></div>
+</body></html>
